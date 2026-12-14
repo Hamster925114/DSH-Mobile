@@ -1,6 +1,108 @@
 window.__ModuleLoader__.load({
   id: '@dsh-mobile/client-ui',
   factory() {
+    // DSH 0.2.2's PDF.js 6.x uses newer ECMAScript helpers that some Android
+    // WebViews do not expose. Install them before the lazy PDF chunk loads and
+    // prepend the same shim to blob-backed workers (PDF.js runs in a worker).
+    function installDocumentCompatibility(scope) {
+      const root = scope || globalThis
+      const define = (target, name, value) => {
+        if (!target || name in target) return
+        try {
+          Object.defineProperty(target, name, {
+            value,
+            configurable: true,
+            writable: true,
+          })
+        } catch {}
+      }
+      const U8 = root.Uint8Array
+      if (U8 && U8.prototype) {
+        define(U8.prototype, 'toHex', function () {
+          let out = ''
+          for (let i = 0; i < this.length; i += 1) {
+            out += this[i].toString(16).padStart(2, '0')
+          }
+          return out
+        })
+        define(U8.prototype, 'toBase64', function () {
+          let binary = ''
+          const chunk = 0x8000
+          for (let i = 0; i < this.length; i += chunk) {
+            binary += String.fromCharCode.apply(null, this.subarray(i, i + chunk))
+          }
+          return root.btoa(binary)
+        })
+        define(U8, 'fromBase64', function (value) {
+          const binary = root.atob(String(value))
+          const bytes = new U8(binary.length)
+          for (let i = 0; i < binary.length; i += 1) {
+            bytes[i] = binary.charCodeAt(i)
+          }
+          return bytes
+        })
+      }
+      if (root.Array && root.Array.prototype) {
+        define(root.Array.prototype, 'toReversed', function () {
+          return Array.from(this).reverse()
+        })
+      }
+      if (root.Set && root.Set.prototype) {
+        define(root.Set.prototype, 'intersection', function (other) {
+          const result = new root.Set()
+          for (const value of this) {
+            if (other.has(value)) result.add(value)
+          }
+          return result
+        })
+      }
+      if (root.Promise) {
+        define(root.Promise, 'withResolvers', function () {
+          let resolve
+          let reject
+          const promise = new root.Promise((res, rej) => {
+            resolve = res
+            reject = rej
+          })
+          return { promise, resolve, reject }
+        })
+        define(root.Promise, 'try', function (fn, ...args) {
+          try {
+            return root.Promise.resolve(fn(...args))
+          } catch (error) {
+            return root.Promise.reject(error)
+          }
+        })
+      }
+      if (root.Math && typeof root.Math.sumPrecise !== 'function') {
+        define(root.Math, 'sumPrecise', function (values) {
+          let sum = 0
+          for (const value of values) sum += value
+          return sum
+        })
+      }
+    }
+
+    installDocumentCompatibility(globalThis)
+    const COMPAT_SOURCE = `(${installDocumentCompatibility.toString()})(globalThis);`
+    if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL)
+      URL.createObjectURL = (object) => {
+        if (
+          typeof Blob !== 'undefined' &&
+          object instanceof Blob &&
+          /javascript|ecmascript/i.test(object.type || '')
+        ) {
+          return nativeCreateObjectURL(
+            new Blob([COMPAT_SOURCE, object], {
+              type: object.type || 'text/javascript',
+            }),
+          )
+        }
+        return nativeCreateObjectURL(object)
+      }
+    }
+
     const STYLE_ID = 'dsh-mobile-client-ui-style'
     const CSS = `
       html[data-dsh-mobile-ui="1"] {

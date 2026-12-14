@@ -2,7 +2,7 @@
 
 Android 远程控制端：在手机上操作桌面版 DeepSeek Harness（DSH）的会话、工作区、模型、插件、文件预览、终端和审批。
 
-当前版本：**0.2.0（M4 发布准备）**。M1/M2/M3 功能已完成；M4 已补 CI、release 构建、隐私说明和发布文档。
+当前版本：**0.2.1（M4 发布准备）**。M1/M2/M3 功能已完成；M4 已补 CI、release 构建、隐私说明和发布文档。
 
 - 仓库：<https://github.com/Hamster925114/DSH-Mobile>
 - 下载：<https://github.com/Hamster925114/DSH-Mobile/releases>
@@ -26,7 +26,7 @@ Android 远程控制端：在手机上操作桌面版 DeepSeek Harness（DSH）�
 - 文件：多选上传、拍照、剪贴板图片、下载完成通知、文件预览下载。
 - 设备安全：独立设备令牌、Android Keystore、`53986` 代理门禁、即时撤销。
 - 审计：配对、登录/续期、撤销、重命名、拒绝访问；App/桌面可查看。
-- 发布基础：`0.2.0`、release 签名配置、GitHub Actions CI、隐私说明。
+- 发布基础：`0.2.1`、release 签名配置、GitHub Actions CI、隐私说明。
 
 ## 快速开始
 

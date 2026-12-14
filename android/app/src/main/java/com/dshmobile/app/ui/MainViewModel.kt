@@ -280,15 +280,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (api.validateDeviceToken(target.baseUrl) == false) {
                     api.clearDeviceSession()
                     _state.value = AppState.NeedsPairing(
-                        message = "这台设备已被撤销，请重新扫码配对",
+                        message = "设备令牌已失效（长期未使用会自动过期）或被撤销，请重新扫码配对；旧设备记录可在电脑设备页撤销。",
                         suggestedBaseUrl = target.baseUrl,
                         profileId = target.id,
                         profileLabel = target.label,
                     )
                     return@launch
                 }
-                if (!api.hasCookie(target.baseUrl)) {
-                    api.refreshSession(target.baseUrl)
+                // Exchange on every launch: this renews the device token's
+                // sliding 90-day lifetime even when the browser cookie is
+                // still valid. A transient failure keeps a valid cookie.
+                val refreshed = api.refreshSession(target.baseUrl)
+                if (!refreshed && !api.hasCookie(target.baseUrl)) {
+                    _state.value = AppState.NeedsPairing(
+                        message = "设备令牌续期失败，请检查 Tailscale/DSH 后重试；如果持续失败请重新配对。",
+                        suggestedBaseUrl = target.baseUrl,
+                        profileId = target.id,
+                        profileLabel = target.label,
+                    )
+                    return@launch
                 }
             }
             if (!api.hasCookie(target.baseUrl)) {

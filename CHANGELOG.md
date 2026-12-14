@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.1 — 2026-12-14
+
+### 修复
+
+- 修复 Word/PowerPoint/PDF 预览在旧版 Android WebView 上报
+  `Cannot display PDF: n.toHex is not a function`：为 DSH 0.2.2 的 PDF.js 6.x
+  补充 `Uint8Array.toHex/toBase64/fromBase64`、`Promise.try/withResolvers`、
+  `Math.sumPrecise`、`Set.intersection`、`Array.toReversed`，并注入 PDF worker。
+- 设备令牌默认有效期从 30 天延长到 90 天；仍通过 `/mobile/token/exchange` 滑动续期。
+- 配对页增加电脑本机地址和“手机打不开配对页”的说明；401 提示区分“过期/撤销”。
+
+### 说明
+
+- Word/PPT 预览中的 “Missing fonts” 是 Office 转 PDF 时字体缺失的提示，
+  不影响预览；可关闭提示，文字排版可能与原文件略有差异。
+
 ## 0.2.0 — 2026-11-06
 
 M2/M3 移动体验与设备安全版本。

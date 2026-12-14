@@ -114,6 +114,16 @@ fun PairingScreen(
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
+                text = "http://127.0.0.1:53985/mobile/pair",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "配对页只允许在电脑本机打开；手机浏览器打不开是正常的。配对码默认 120 秒过期，过期后刷新电脑页面即可。",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
                 text = "2. 选择局域网 / Tailscale / frp + VPS，填入地址和配对码，或直接扫码。",
                 style = MaterialTheme.typography.bodyMedium,
             )

@@ -1,6 +1,6 @@
 # 下载与安装
 
-当前版本：`0.2.0`（`versionCode 2`），包名 `com.dshmobile.app`。
+当前版本：`0.2.1`（`versionCode 3`），包名 `com.dshmobile.app`。
 
 ## 构建产物
 

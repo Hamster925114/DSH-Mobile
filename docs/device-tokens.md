@@ -71,7 +71,7 @@ Android 端用 Android Keystore 的 AES/GCM 密钥加密令牌，密文放 Share
 - Cookie 过期：`POST /mobile/token/exchange`，`Authorization: Bearer <deviceToken>`，返回新的 launch URL；App 用它换新 Cookie。
 - 撤销：`POST /mobile/devices/revoke` `{id}`。代理下一次请求返回 401；当前设备会清空 Cookie 和 Keystore 令牌。
 - 管理列表：`GET /mobile/devices`；重命名：`POST /mobile/devices/rename`。
-- 设备令牌默认 30 天；`deviceTtlDays` 可调。`/mobile/token/exchange` 会滑动续期。
+- 设备令牌默认 90 天；`deviceTtlDays` 可调。`/mobile/token/exchange` 会滑动续期；超过 90 天完全未打开 App 才需要重新配对。
 
 ## 审计日志
 

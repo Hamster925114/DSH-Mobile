@@ -118,7 +118,7 @@ https://machine.tailnet.ts.net
         pairingTtlSeconds: 120
         # M3 设备令牌
         deviceProxyPort: 53986
-        deviceTtlDays: 30
+        deviceTtlDays: 90
         # deviceProxy: false  # 仅调试：关闭门禁，设备撤销将不即时生效
 ```
 
@@ -203,7 +203,7 @@ server {
 
 **切换连接后要求重新配对**
 
-不同 Host 的 Cookie 不共享，这是浏览器的同源策略。每种连接配对一次即可；如果 Cookie 过期（默认 30 天），重新配对。
+不同 Host 的 Cookie 不共享，这是浏览器的同源策略。每种连接配对一次即可；如果 Cookie 过期（默认 30 天）或设备令牌长期未续期（默认 90 天），重新配对。
 
 **Tailscale 下 WebSocket 失败**
 

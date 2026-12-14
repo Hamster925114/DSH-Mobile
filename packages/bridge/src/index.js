@@ -31,7 +31,7 @@ export const name = 'dsh-mobile-bridge'
 /** Services required before the pairing routes can be registered. */
 export const inject = ['webServer', 'connection']
 
-const VERSION = '0.2.0'
+const VERSION = '0.2.1'
 const DEFAULT_TTL_SECONDS = 120
 const MIN_TTL_SECONDS = 30
 const MAX_BODY_BYTES = 4096
@@ -269,7 +269,7 @@ export async function apply(ctx, config = {}) {
   const deviceTtlDays =
     Number.isSafeInteger(config.deviceTtlDays) && config.deviceTtlDays > 0
       ? config.deviceTtlDays
-      : 30
+      : 90
   const maxDevices =
     Number.isSafeInteger(config.maxDevices) && config.maxDevices > 0 ? config.maxDevices : 50
 

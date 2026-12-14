@@ -89,7 +89,7 @@ corepack pnpm add file:D:\project\DSH-Mobile\packages\client-ui
             kind: tailscale
         pairingTtlSeconds: 120
         deviceProxyPort: 53986
-        deviceTtlDays: 30
+        deviceTtlDays: 90
 ```
 
 把域名替换成你的 tailnet 域名。配置里 `deviceProxyPort` 是设备令牌门禁端口。
