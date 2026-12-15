@@ -95,6 +95,11 @@ window.__ModuleLoader__.load({
           return sum
         })
       }
+      if (root.RegExp && typeof root.RegExp.escape !== 'function') {
+        define(root.RegExp, 'escape', function (value) {
+          return String(value).replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&')
+        })
+      }
     }
 
     installDocumentCompatibility(globalThis)
