@@ -1,10 +1,10 @@
-# DSH Mobile — Android 客户端（0.2.1 / M4）
+# DSH Mobile — Android 客户端（0.2.2 / M4）
 
 Kotlin + Jetpack Compose 外壳，WebView 加载桌面 DSH 的 Web GUI，原生负责配对、Cookie、设备令牌、连接状态、文件下载和前台事件通知。
 
 - 包名：`com.dshmobile.app`
 - 应用名：`DSH Mobile`
-- 版本：`0.2.1` / `versionCode 3`
+- 版本：`0.2.2` / `versionCode 4`
 - minSdk：26（Android 8.0）
 - targetSdk / compileSdk：35
 - AGP：8.7.3，Gradle：8.11.1，Kotlin：2.1.0
@@ -274,7 +274,7 @@ app/src/main/java/com/dshmobile/app/
 
 ## 8. M4 发布
 
-- 版本：`0.2.1` / `versionCode 3`。
+- 版本：`0.2.2` / `versionCode 4`。
 - `release` 构建在设置 `DSH_MOBILE_KEYSTORE` 等环境变量时签名；未设置时产出 `app-release-unsigned.apk` 供 CI 验证。
 - CI：`.github/workflows/ci.yml`，包含 bridge 27 个 Node 测试、Android JVM 测试、`lintDebug`、debug/release 构建。
 - 签名命令、CI secrets、发布检查清单：[docs/release.md](../docs/release.md)。

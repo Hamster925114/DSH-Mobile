@@ -56,6 +56,20 @@ window.__ModuleLoader__.load({
           return result
         })
       }
+      for (const Ctor of [root.Map, root.WeakMap]) {
+        if (!Ctor || !Ctor.prototype) continue
+        define(Ctor.prototype, 'getOrInsert', function (key, value) {
+          if (this.has(key)) return this.get(key)
+          this.set(key, value)
+          return value
+        })
+        define(Ctor.prototype, 'getOrInsertComputed', function (key, callback) {
+          if (this.has(key)) return this.get(key)
+          const value = callback(key)
+          this.set(key, value)
+          return value
+        })
+      }
       if (root.Promise) {
         define(root.Promise, 'withResolvers', function () {
           let resolve

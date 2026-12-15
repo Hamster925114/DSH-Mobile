@@ -6,7 +6,7 @@
 - `packages/bridge/package.json` / `packages/client-ui/package.json`
 - `CHANGELOG.md`
 
-当前：`0.2.1` / `versionCode 3`。
+当前：`0.2.2` / `versionCode 4`。
 
 ## 2. 生成签名密钥（只做一次，离线保管）
 
@@ -83,11 +83,11 @@ cd D:\project\DSH-Mobile\android
    - `SHA256SUMS.txt`
 
 ```powershell
-git tag v0.2.1
-git push origin v0.2.1
+git tag v0.2.2
+git push origin v0.2.2
 ```
 
-发布说明来自 [release-notes-0.2.1.md](release-notes-0.2.1.md)。
+发布说明来自 [release-notes-0.2.2.md](release-notes-0.2.2.md)。
 
 > debug APK 不是生产签名。正式分发前必须按第 2–3 节生成生产密钥并构建 `app-release.apk`；生产 APK 可以手动补传到同一个 Release。
 

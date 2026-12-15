@@ -43,8 +43,8 @@ tailscale serve --bg http://127.0.0.1:53986
 **上传失败？**
 文件选择后先复制到 App `shared/` 再交给 WebView；若仍失败，检查 DSH 连接是否反复断开。
 
-**Word/PPT 预览报 `Cannot display PDF: n.toHex is not a function`？**
-这是旧版 Android WebView 缺少 PDF.js 6.x 需要的新 API。更新到 0.2.1 的 `@dsh-mobile/client-ui`，然后在 App 里“重新加载”页面即可；0.2.1 会同时给 PDF worker 注入兼容层。
+**Word/PPT 预览报 `Cannot display PDF: n.toHex is not a function` 或 `getOrInsertComputed is not a function`？**
+这是旧版 Android WebView 缺少 PDF.js 6.x 需要的新 API。更新到 0.2.2 的 `@dsh-mobile/client-ui`，然后在 App 里“重新加载”页面即可；0.2.2 会同时给 PDF worker 注入兼容层，并补齐 `Map/WeakMap.getOrInsertComputed`。
 
 **Word 预览提示 “Missing fonts / 缺失字体”？**
 这是桌面 Office 转 PDF 时缺少 `Courier` 等字体，不是预览失败；关闭提示即可，文字内容正常，排版可能与原文档略有差异。PPT 通常没有这个提示。

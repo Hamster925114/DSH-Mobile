@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 — 2026-12-15
+
+### 修复
+
+- 继续修复 Word/PowerPoint/PDF 预览在旧版 Android WebView 上的兼容问题：
+  `Cannot display PDF: this[#methodPromises].getOrInsertComputed is not a function`。
+  - 0.2.1 只补了 `toHex` 等 API，PDF.js 6.x 还使用 `Map/WeakMap.getOrInsertComputed`。
+  - 0.2.2 补充 `Map/WeakMap.getOrInsert`、`getOrInsertComputed`，主页面和 PDF worker 都注入。
+- 0.2.1 的 90 天设备令牌滑动续期、配对说明继续保留。
+
 ## 0.2.1 — 2026-12-14
 
 ### 修复
